@@ -9,6 +9,7 @@ import { User } from '../models/User';
 import { authenticate, AuthenticatedRequest, requireRole } from '../middleware/auth';
 import { addDaysIST, formatDateLabelIST, getNowIST } from '../utils/timezone';
 import { cancelBooking, BookingError } from '../services/bookingService';
+import { invalidateRagCache } from '../services/ragService';
 
 const router = Router();
 router.use(authenticate, requireRole('admin'));
@@ -220,6 +221,7 @@ router.post('/treatments', async (req: AuthenticatedRequest, res: Response) => {
       isActive: true,
     });
 
+    invalidateRagCache();
     res.status(201).json({ treatment });
   } catch (err) {
     console.error('[Admin Create Treatment Error]', err);
@@ -266,6 +268,7 @@ router.put('/treatments/:id', async (req: AuthenticatedRequest, res: Response) =
       return;
     }
 
+    invalidateRagCache();
     res.json({ treatment: updated });
   } catch (err) {
     console.error('[Admin Update Treatment Error]', err);
@@ -284,6 +287,7 @@ router.delete('/treatments/:id', async (req: AuthenticatedRequest, res: Response
       res.status(404).json({ error: 'Treatment not found.' });
       return;
     }
+    invalidateRagCache();
     res.json({ message: 'Treatment deactivated.', treatment: updated });
   } catch (err) {
     console.error('[Admin Delete Treatment Error]', err);
@@ -375,6 +379,7 @@ router.post('/physiotherapists', async (req: AuthenticatedRequest, res: Response
       .populate('treatmentIds', 'name category price durationMinutes')
       .lean();
 
+    invalidateRagCache();
     res.status(201).json({ physiotherapist: populated });
   } catch (err) {
     console.error('[Admin Create Physio Error]', err);
@@ -432,6 +437,7 @@ router.put('/physiotherapists/:id', async (req: AuthenticatedRequest, res: Respo
       .populate('treatmentIds', 'name category price durationMinutes')
       .lean();
 
+    invalidateRagCache();
     res.json({ physiotherapist: populated });
   } catch (err) {
     console.error('[Admin Update Physio Error]', err);
@@ -470,6 +476,7 @@ router.post('/holidays', async (req: AuthenticatedRequest, res: Response) => {
       description: description ? String(description).trim() : '',
     });
 
+    invalidateRagCache();
     res.status(201).json({ holiday });
   } catch (err) {
     console.error('[Admin Create Holiday Error]', err);
@@ -480,6 +487,7 @@ router.post('/holidays', async (req: AuthenticatedRequest, res: Response) => {
 router.delete('/holidays/:id', async (req: AuthenticatedRequest, res: Response) => {
   try {
     await ClinicHoliday.findByIdAndDelete(req.params.id);
+    invalidateRagCache();
     res.json({ success: true });
   } catch (err) {
     console.error('[Admin Delete Holiday Error]', err);

@@ -24,6 +24,8 @@ JWT_EXPIRES_IN=7d
 CORS_ORIGIN=https://your-react-site.onrender.com
 SERVE_STATIC=false
 VITE_API_URL=https://your-express-api.onrender.com
+GROQ_API_KEY=gsk_your_groq_api_key_here
+GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
 > **Local / Preview Mode:** If `MONGODB_URI` is left blank or retains placeholder credentials, the backend automatically starts a built-in MongoDB engine (`mongodb-memory-server`) and seeds realistic clinic data so all Mongoose schemas, indexes, and aggregations work immediately.

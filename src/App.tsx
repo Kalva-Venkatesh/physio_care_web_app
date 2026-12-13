@@ -12,6 +12,7 @@ import {
 import { api, getApiError } from './api/client';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AuthModal } from './components/AuthModal';
+import { ClinicChatbot } from './components/ClinicChatbot';
 import { ClinicImage } from './components/ClinicImage';
 import { Navbar } from './components/Navbar';
 import { PatientPortal } from './components/PatientPortal';
@@ -528,6 +529,8 @@ const PhysioCareShell: React.FC = () => {
           </div>
         </footer>
       )}
+
+      <ClinicChatbot onJumpToBooking={() => scrollToSection('book')} />
 
       <AuthModal
         isOpen={authModalOpen}

@@ -6,6 +6,7 @@ import { Physiotherapist } from '../models/Physiotherapist';
 import { SlotLock } from '../models/SlotLock';
 import { authenticate, AuthenticatedRequest, requireRole } from '../middleware/auth';
 import { formatDateLabelIST, formatTime12h, getNowIST } from '../utils/timezone';
+import { invalidateRagCache } from '../services/ragService';
 
 const router = Router();
 router.use(authenticate, requireRole('physiotherapist'));
@@ -59,6 +60,7 @@ router.put('/availability', async (req: AuthenticatedRequest, res: Response) => 
     }
 
     await physio.save();
+    invalidateRagCache();
     res.json({ message: 'Availability preferences saved.', physiotherapist: physio });
   } catch (err) {
     console.error('[Physio Availability Error]', err);

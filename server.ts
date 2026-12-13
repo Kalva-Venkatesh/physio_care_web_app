@@ -11,6 +11,7 @@ import appointmentRoutes from './server/routes/appointments';
 import notificationRoutes from './server/routes/notifications';
 import physioRoutes from './server/routes/physio';
 import adminRoutes from './server/routes/admin';
+import chatRoutes from './server/routes/chat';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -52,6 +53,7 @@ async function startServer() {
   app.use('/api/notifications', notificationRoutes);
   app.use('/api/physio', physioRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/chat', chatRoutes);
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
